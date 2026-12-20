@@ -6,36 +6,36 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
 
-        //Task1 Verilmis array-i artan ve azalan qaydada sirala
+//        Task1 Verilmis array-i artan ve azalan qaydada sirala
 
-        int[] arr = new int[]{2, 3, 66, 3, 44, 77, 23, 43, 97, 54, 5};
+        int[] arr = new int[]{10, 3, 66, 2, 44, 77, 23, 43, 97, 54, 5};
         int eded = 0;
 
         System.out.println("Arrayin default veziyyeti - " + Arrays.toString(arr));
 
         for (int i = 0; i < arr.length; i++) {
-            for (int j = 0; j < arr.length - 1; j++) {
-                if (arr[j] > arr[j + 1]) {
+            for (int j = i+1; j < arr.length; j++) {
+                if (arr[i] > arr[j]) {
                     eded = arr[j];
-                    arr[j] = arr[j + 1];
-                    arr[j + 1] = eded;
+                    arr[j] = arr[i];
+                    arr[i] = eded;
                 }
             }
         }
         System.out.println("Arrayde artan sira ile duzulmesi - " + Arrays.toString(arr));
 
         for (int i = 0; i < arr.length; i++) {
-            for (int j = 0; j < arr.length - 1; j++) {
-                if (arr[j] < arr[j + 1]) {
+            for (int j = i+1; j < arr.length ; j++) {
+                if (arr[i] < arr[j]) {
                     eded = arr[j];
-                    arr[j] = arr[j + 1];
-                    arr[j + 1] = eded;
+                    arr[j] = arr[i];
+                    arr[i] = eded;
                 }
             }
         }
         System.out.println("Arreyin azalan sira ile duzulmesi - " + Arrays.toString(arr) + "\n");
 
-        //Task2 Iki indeksdeki elementlerin yerini deyisdirilmesi
+        Task2 Iki indeksdeki elementlerin yerini deyisdirilmesi
 
         Scanner scanner = new Scanner(System.in);
 
@@ -76,6 +76,15 @@ public class Main {
         }
         System.out.println("Hal hazirda olan arreyin veziyeti - " + Arrays.toString(arr));
         System.out.println("Arrayde olan cut edeler - " + Arrays.toString(newArr));
+
+        int a = 5;
+        int b = 3;
+
+        a = a + b;
+        b = a - b;
+        a = a - b;
+
+        System.out.println("a - "+a+" b - "+b);
 
     }
 }
